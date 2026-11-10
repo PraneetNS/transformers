@@ -92,8 +92,6 @@ class VideoClassificationPipeline(Pipeline):
                     "Valid options are ['softmax', 'sigmoid', 'none']"
                 )
             postprocess_params["function_to_apply"] = function_to_apply
-        else:
-            postprocess_params["function_to_apply"] = "softmax"
         return preprocess_params, {}, postprocess_params
 
     @overload
