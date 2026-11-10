@@ -168,7 +168,15 @@ class VideoClassificationPipeline(Pipeline):
         model_outputs = self.model(**model_inputs)
         return model_outputs
 
-    def postprocess(self, model_outputs, top_k=5, function_to_apply="softmax"):
+    def postprocess(self, model_outputs, top_k=5, function_to_apply=None):
+        if function_to_apply is None:
+            if self.model.config.problem_type == "regression":
+                function_to_apply = "none"
+            elif self.model.config.problem_type == "multi_label_classification":
+                function_to_apply = "sigmoid"
+            else:
+                function_to_apply = "softmax"
+
         if top_k > self.model.config.num_labels:
             top_k = self.model.config.num_labels
 
